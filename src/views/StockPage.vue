@@ -9,7 +9,7 @@
         <div class="tabs">
           <!-- Tab 1 -->
           <div class="tab-group">
-            <router-link to="/store-opening-stock" class="tab tab-blue">
+            <router-link to="/store-opening-stock" class="tab tab-blue" active-class="active-tab">
               <span class="tab-icon">🏪</span>
               <span class="tab-label">STORE OPENING STOCK</span>
             </router-link>
@@ -21,7 +21,7 @@
 
           <!-- Tab 2 -->
           <div class="tab-group">
-            <router-link to="/purchases" class="tab tab-green">
+            <router-link to="/purchases" class="tab tab-green" active-class="active-tab">
               <span class="tab-icon">🧾</span>
               <span class="tab-label">PURCHASES</span>
             </router-link>
@@ -33,7 +33,7 @@
 
           <!-- Tab 3 -->
           <div class="tab-group">
-            <router-link to="/issued-stock" class="tab tab-yellow">
+            <router-link to="/issued-stock" class="tab tab-yellow" active-class="active-tab">
               <span class="tab-icon">📤</span>
               <span class="tab-label">ISSUED STOCK</span>
             </router-link>
@@ -45,7 +45,7 @@
 
           <!-- Tab 4 -->
           <div class="tab-group">
-            <router-link to="/current-stock" class="tab tab-red">
+            <router-link to="/current-stock" class="tab tab-red" active-class="active-tab">
               <span class="tab-icon">📦</span>
               <span class="tab-label">CURRENT STOCK</span>
             </router-link>
@@ -134,7 +134,6 @@ export default {
   100% { background-position: 0% 50%; }
 }
 
-/* Left dashboard section: Tabs */
 .dashboard-content {
   flex: 0 0 65%;
   display: flex;
@@ -148,51 +147,69 @@ export default {
 h1 { font-size: 2rem; margin-bottom: 10px; }
 p { margin-bottom: 40px; font-size: 1rem; opacity: 0.9; }
 
-/* Tabs with connection lines */
+/* Tabs with glossy effect and hover animation */
 .tabs-wrapper { width: 100%; display: flex; justify-content: flex-start; }
-.tabs { display: flex; align-items: flex-start; gap: 0; flex-wrap: nowrap; }
+.tabs { display: flex; align-items: flex-start; gap: 20px; flex-wrap: nowrap; }
+
 .tab-group { display: flex; flex-direction: column; align-items: center; position: relative; }
-.vertical-line { width: 3px; height: 40px; background: rgba(255,255,255,0.6); margin: 5px 0; border-radius: 3px; }
-.tab-line { height: 4px; width: 60px; background: rgba(255,255,255,0.5); margin-top: 25px; border-radius: 3px; }
+.vertical-line { width: 4px; height: 50px; background: rgba(255,255,255,0.6); margin: 8px 0; border-radius: 3px; }
+.tab-line { height: 4px; width: 80px; background: rgba(255,255,255,0.5); margin-top: 30px; border-radius: 3px; }
+
 .tab {
-  min-width: 200px;
-  padding: 1rem;
+  min-width: 220px;
+  padding: 1.2rem 1.2rem;
   color: white;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.2rem;
   text-align: center;
-  border-radius: 14px;
+  border-radius: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
   text-decoration: none;
-  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 10px rgba(52,152,219,0.6);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
 }
-.tab:hover { transform: translateY(-5px); }
-.tab-icon { font-size: 1.6rem; margin-bottom: 0.4rem; }
+.tab:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 20px rgba(52,152,219,0.8);
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+.tab-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 8px rgba(255,255,255,0.7);
+}
+.tab-label { font-size: 1.2rem; font-weight: bold; }
+
 .tab-blue { background: linear-gradient(135deg, #3498db, #2980b9); }
 .tab-green { background: linear-gradient(135deg, #2ecc71, #27ae60); }
 .tab-yellow { background: linear-gradient(135deg, #f1c40f, #f39c12); }
 .tab-red { background: linear-gradient(135deg, #e74c3c, #c0392b); }
 
+.active-tab {
+  outline: 3px solid #fff;
+  transform: scale(1.05);
+}
+
 .round-tab {
-  margin-top: 8px;
-  width: 90px;
-  height: 90px;
+  margin-top: 12px;
+  width: 100px;
+  height: 100px;
   background: rgba(255,255,255,0.15);
   border: 3px solid rgba(255,255,255,0.3);
   border-radius: 50%;
   color: #fff;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
 }
 
-/* Right chart area */
 .chart-section {
   flex: 0 0 35%;
   display: flex;
@@ -207,14 +224,14 @@ p { margin-bottom: 40px; font-size: 1rem; opacity: 0.9; }
   bottom: 30px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 10px 22px;
+  padding: 12px 25px;
   background: rgba(255, 255, 255, 0.25);
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   color: white;
   cursor: pointer;
   font-weight: 600;
-  transition: background 0.2s ease;
+  transition: all 0.3s ease;
 }
-.back-button:hover { background: rgba(255, 255, 255, 0.4); }
+.back-button:hover { background: rgba(255, 255, 255,0.5); transform: scale(1.05); }
 </style>

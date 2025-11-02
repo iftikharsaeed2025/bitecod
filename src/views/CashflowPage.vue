@@ -97,10 +97,13 @@
 </template>
 
 <script>
+import { db } from "../firebase"; // correct import path
+import { collection, doc, setDoc, getDoc } from "firebase/firestore";
+
 let nextImgId = 1;
 
 export default {
-  name: "CashflowEditablePage",
+  name: "CashflowPage",
   data() {
     return {
       rows: [],
@@ -118,14 +121,7 @@ export default {
     };
   },
   created() {
-    const savedRows = localStorage.getItem("cashflowRows");
-    const savedSummary = localStorage.getItem("cashflowSummary");
-    const savedImages = localStorage.getItem("cashflowImages");
-
-    this.rows = savedRows ? JSON.parse(savedRows) : Array.from({ length: 5 }, (_, i) => this.newRow(i+1));
-    this.summary = savedSummary ? JSON.parse(savedSummary) : { totalCash:"", totalExpense:"", totalCrCard:"", totalPayments:"", totalBalanceCash:"", totalBankBalance:"" };
-    this.images = savedImages ? JSON.parse(savedImages) : [];
-
+    this.loadData();
     window.addEventListener("keydown", this.handleDelete);
   },
   beforeUnmount() {
@@ -194,10 +190,35 @@ export default {
         this.saveData();
       }
     },
-    saveData() {
-      localStorage.setItem("cashflowRows", JSON.stringify(this.rows));
-      localStorage.setItem("cashflowSummary", JSON.stringify(this.summary));
-      localStorage.setItem("cashflowImages", JSON.stringify(this.images));
+
+    /*** FIRESTORE METHODS ***/
+    async saveData() {
+      try {
+        const docRef = doc(db, "cashflow", "current"); // single doc
+        await setDoc(docRef, { rows: this.rows, summary: this.summary, images: this.images });
+        console.log("Saved to Firebase!");
+      } catch (err) {
+        console.error("Error saving:", err);
+      }
+    },
+    async loadData() {
+      try {
+        const docRef = doc(db, "cashflow", "current");
+        const docSnap = await getDoc(docRef);
+        if(docSnap.exists()){
+          const data = docSnap.data();
+          this.rows = data.rows || [];
+          this.summary = data.summary || {};
+          this.images = data.images || [];
+        } else {
+          // first load, initialize
+          this.rows = Array.from({ length: 5 }, (_, i) => this.newRow(i+1));
+          this.summary = { totalCash:"", totalExpense:"", totalCrCard:"", totalPayments:"", totalBalanceCash:"", totalBankBalance:"" };
+          this.images = [];
+        }
+      } catch (err) {
+        console.error("Error loading:", err);
+      }
     }
   }
 };
@@ -215,47 +236,18 @@ export default {
 /* Summary Table */
 .summary-wrap{margin-bottom:30px;}
 .summary-table{
-  width:100%;
-  border-collapse:collapse;
-  border-radius:8px;
-  box-shadow:0 6px 20px rgba(0,0,0,0.4);
-  background: transparent; /* removed background */
+  width:100%; border-collapse:collapse; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,0.4);
 }
-.summary-table td{
-  border:1px solid #555;
-  padding:12px;
-  font-weight:600;
-  text-align:center;
-  font-size:16px;
-  background: transparent; /* remove cell background */
-}
-.summary-input{width:100%;border:none;background:rgba(255,255,255,0.05);color:#fff;text-align:center;font-size:16px;font-weight:600;}
+.summary-table td{border:1px solid #555; padding:12px; font-weight:600; text-align:center; font-size:16px;}
+.summary-input{width:100%; border:none; background:rgba(255,255,255,0.05); color:#fff; text-align:center; font-size:16px; font-weight:600;}
 
 /* Cashflow Table */
 .table-wrap{overflow-x:auto;margin-bottom:30px;}
-.cashflow-table{
-  width:100%;
-  border-collapse:collapse;
-  border-radius:8px;
-  box-shadow:0 6px 20px rgba(0,0,0,0.4);
-  background: transparent; /* removed background */
-}
-.cashflow-table th, .cashflow-table td{
-  border:1px solid #00cccc;
-  text-align:center;
-  padding:10px;
-  font-size:15px;
-  height:60px;
-}
-.cashflow-table th{
-  background:#00bbbb; /* keep header */
-  font-weight:700;
-  color:#000;
-}
-.cashflow-table td{
-  background: transparent; /* remove cell background */
-}
-.cell-input{width:100%;height:100%;border:none;background:transparent;text-align:center;color:#fff;font-weight:600;font-size:15px;}
+.cashflow-table{width:100%; border-collapse:collapse; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,0.4);}
+.cashflow-table th, .cashflow-table td{border:1px solid #00cccc; text-align:center; padding:10px; font-size:15px; height:60px;}
+.cashflow-table th{background:#00bbbb; font-weight:700; color:#000;}
+.cashflow-table td{background: transparent;}
+.cell-input{width:100%; height:100%; border:none; background:transparent; text-align:center; color:#fff; font-weight:600; font-size:15px;}
 
 /* Buttons */
 .actions{text-align:center;margin-bottom:30px;}

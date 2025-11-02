@@ -34,12 +34,12 @@ export default {
   top: 0;
   left: 0;
   bottom: 0;
-  width: 220px;
+  width: 200px;
   color: #fff;
   padding: 25px 10px;
   overflow-y: auto;
   font-family: 'Poppins', sans-serif;
-  background: linear-gradient(135deg, #6a11cb, #2575fc, #06b6d4 );
+  background: linear-gradient(135deg, #3d06a3, #053033, #066666 );
   background-size: 200% 200%;
   animation: gradient-bg 10s ease infinite;
 }

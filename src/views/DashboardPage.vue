@@ -194,7 +194,7 @@ export default {
   height: 100vh;
   width: 100vw;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #6a11cb, #2575fc, #06b6d4);
+  background: linear-gradient(135deg, #1a84c2, #25eefc, #2768e0);
   background-size: 200% 200%;
   animation: gradient-bg 10s ease infinite;
   position: relative;
